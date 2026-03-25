@@ -1,0 +1,10 @@
+services:
+  web:
+    build: .
+    container_name: intern-cloud-service
+    ports:
+      - "8080:80"
+      - "8443:443"
+    volumes:
+      - ./ssl:/etc/nginx/ssl:ro
+    restart: unless-stopped
